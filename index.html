@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<title>การอบรมด้านการขับขี่ปลอดภัยภายในพื้นที่บริษัท</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f3f5f9;--card:#fff;--ink:#1c2430;--mute:#667085;--line:#e3e7ee;--pri:#1f4e78;--pri2:#2e75b6;--ok:#1a7f4b;--okbg:#e7f6ee;--bad:#b42318;--badbg:#fdecea;--warn:#a15c07;--warnbg:#fff4e0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Sarabun',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+  header{background:var(--pri);color:#fff;padding:14px 16px}
+  header h1{margin:0;font-size:19px;font-weight:700}
+  header .sub{font-size:14px;opacity:.85}
+  main{max-width:680px;margin:0 auto;padding:16px 14px 90px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  h2{font-size:19px;margin:0 0 10px}
+  label.f{display:block;font-weight:600;margin:14px 0 6px}
+  input,select{width:100%;font:inherit;padding:12px;border:1px solid #c9d0db;border-radius:10px;background:#fff}
+  input:focus,select:focus{outline:2px solid var(--pri2);border-color:var(--pri2)}
+  .btn{display:block;width:100%;font:inherit;font-weight:700;padding:14px;border-radius:12px;border:0;background:var(--pri);color:#fff;cursor:pointer;margin-top:14px}
+  .btn.sec{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
+  .btn:disabled{background:#b8c2cf;color:#fff;border:0;cursor:not-allowed}
+  .link{background:none;border:0;color:var(--pri2);font:inherit;text-decoration:underline;padding:6px 0;cursor:pointer}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:inherit;padding:10px 14px;border-radius:999px;border:1.5px solid #c9d0db;background:#fff;cursor:pointer}
+  .chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+  .list{border:1px solid var(--line);border-radius:10px;margin-top:6px;max-height:280px;overflow:auto}
+  .list button{display:block;width:100%;text-align:left;font:inherit;padding:11px 12px;border:0;border-bottom:1px solid var(--line);background:#fff;cursor:pointer}
+  .list button:last-child{border-bottom:0}
+  .list button small{color:var(--mute)}
+  .picked{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border-radius:10px;background:#eef4fb;border:1px solid #cfe0f3}
+  .muted{color:var(--mute);font-size:15px}
+  .step{display:flex;gap:12px;align-items:flex-start}
+  .dot{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#e3e7ee;color:#475467}
+  .dot.done{background:var(--ok);color:#fff}
+  .dot.now{background:var(--pri);color:#fff}
+  .tag{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border-radius:999px}
+  .tag.ok{background:var(--okbg);color:var(--ok)} .tag.bad{background:var(--badbg);color:var(--bad)} .tag.warn{background:var(--warnbg);color:var(--warn)}
+  .q{margin-bottom:14px}
+  .q .num{font-size:14px;color:var(--mute);font-weight:600}
+  .q .txt{font-weight:600;margin:2px 0 10px}
+  .q img{width:100%;border-radius:10px;margin-bottom:10px;border:1px solid var(--line)}
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer}
+  .opt input{width:20px;height:20px;margin:3px 0 0;flex:0 0 20px}
+  .opt.on{border-color:var(--pri2);background:#eef4fb}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px}
+  .bar .in{max-width:680px;margin:0 auto;display:flex;gap:12px;align-items:center}
+  .bar .btn{margin:0;flex:1}
+  .prog{height:6px;background:#e3e7ee;border-radius:3px;overflow:hidden;margin-top:6px}
+  .prog i{display:block;height:100%;background:var(--pri2)}
+  .big{font-size:44px;font-weight:700;text-align:center;margin:6px 0}
+  .center{text-align:center}
+  .video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+  .video>div,.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .pdf{width:100%;height:70vh;border:1px solid var(--line);border-radius:12px}
+  .modal{position:fixed;inset:0;background:rgba(16,24,40,.5);display:grid;place-items:center;padding:20px;z-index:10}
+  .modal .card{max-width:420px;width:100%;margin:0}
+  .err{background:var(--badbg);color:var(--bad);padding:12px;border-radius:10px;margin-top:10px}
+  .spin{width:36px;height:36px;border:4px solid #d0d7e2;border-top-color:var(--pri);border-radius:50%;animation:s 1s linear infinite;margin:40px auto}
+  @keyframes s{to{transform:rotate(360deg)}}
+
+  /* Typography refinement only */
+  body{font-size:15px;line-height:1.6;font-weight:400}
+  header h1{font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.25px}
+  header .sub{font-size:13px;line-height:1.5;font-weight:400}
+  h2{font-size:21px;line-height:1.35;font-weight:600;letter-spacing:-.15px}
+  label.f{font-size:16px;line-height:1.45;font-weight:600}
+  input,select{font-size:15px;line-height:1.5;font-weight:400}
+  .btn{font-size:16px;line-height:1.45;font-weight:600}
+  .link{font-size:14px;line-height:1.5;font-weight:500}
+  .chip{font-size:14px;line-height:1.4;font-weight:500}
+  .list button{font-size:15px;line-height:1.5;font-weight:400}
+  .list button small{font-size:12px;line-height:1.4}
+  .picked b{font-size:15px;line-height:1.5;font-weight:600}
+  .muted{font-size:14px;line-height:1.6;font-weight:400}
+  .dot{font-size:15px;font-weight:700}
+  .tag{font-size:13px;line-height:1.45;font-weight:600}
+  .q .num{font-size:13px;line-height:1.4;font-weight:600}
+  .q .txt{font-size:17px;line-height:1.55;font-weight:600}
+  .opt{font-size:15px;line-height:1.55;font-weight:400}
+  .big{font-size:42px;line-height:1.15;font-weight:700}
+  @media (max-width:480px){
+    header h1{font-size:24px}
+    h2{font-size:19px}
+    label.f{font-size:15px}
+    .q .txt{font-size:16px}
+  }
+
+
+/* Corporate training landing page refresh */
+:root{--bg:#f2f6fc;--card:#fff;--ink:#102b50;--mute:#64748b;--line:#dce6f2;--pri:#0756a5;--pri2:#0878d1}
+body{font-size:15px;line-height:1.55;background:linear-gradient(180deg,#edf4fc 0,#f5f7fb 360px)}
+.site-header{background:linear-gradient(112deg,#062f60 0%,#0756a5 68%,#0878d1 100%);color:#fff;padding:16px 28px 24px;box-shadow:0 8px 24px rgba(13,55,99,.16)}
+.hero-inner{max-width:1240px;margin:0 auto}.brand-line{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.brand-mark{font-size:24px;font-weight:700;letter-spacing:1.5px}.brand-name{font-size:13px;opacity:.88;border-left:1px solid rgba(255,255,255,.45);padding-left:16px}
+.hero-copy{display:flex;align-items:center;gap:20px}.hero-icon{width:66px;height:66px;flex:0 0 66px;border:2px solid rgba(255,255,255,.72);border-radius:50%;display:grid;place-items:center;font-size:42px;line-height:1}
+.site-header h1{font-size:clamp(23px,3vw,32px);line-height:1.25;font-weight:700;margin:0 0 5px;letter-spacing:-.3px}.hero-sub{font-size:17px;font-weight:500;opacity:.95}
+.hero-round{display:inline-block;margin-top:10px;padding:5px 13px;border-radius:999px;background:rgba(0,22,55,.28);color:#fff;font-size:13px}
+main{max-width:1240px;padding:26px 22px 90px}.registration-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,.82fr);gap:20px;align-items:start}
+.registration-card{padding:26px 28px;border-radius:18px;box-shadow:0 10px 28px rgba(22,58,99,.08);margin:0}
+.registration-heading{display:flex;align-items:center;gap:16px}.heading-symbol{width:54px;height:54px;border-radius:14px;background:#e7f2ff;color:#0865b6;display:grid;place-items:center;font-size:34px;font-weight:700;flex:0 0 54px}
+.registration-heading h2{font-size:24px;line-height:1.3;font-weight:700;color:#102f58;margin:0 0 4px}.registration-heading .muted{margin:0;font-size:14px}
+.registration-divider{height:1px;background:var(--line);margin:20px 0 18px}.registration-card label.f{font-size:16px;font-weight:700;color:#17385f;margin:19px 0 9px}
+.registration-card .chips{gap:9px}.registration-card .chip{font-size:15px;font-weight:500;padding:10px 17px}
+.registration-card .picked{padding:14px 16px;border-radius:12px;background:#edf5ff}.registration-card input,.registration-card select{font-size:15px;padding:13px 14px;border-radius:11px}
+.registration-card .btn{max-width:300px;margin:24px auto 0;padding:13px 18px;font-size:16px;border-radius:12px;box-shadow:0 5px 12px rgba(7,86,165,.16)}.registration-next span{font-size:20px;margin-left:8px}
+.training-sidebar{display:grid;gap:16px}.side-card{padding:18px;border-radius:16px;box-shadow:0 8px 22px rgba(22,58,99,.07);margin:0}
+.side-title{font-size:18px;font-weight:700;color:#12345c;background:#edf5ff;border-radius:10px;padding:12px 14px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.side-title span{font-size:23px;color:#0865b6}.training-steps{list-style:none;padding:0;margin:0;display:grid;gap:13px}
+.training-steps li{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.4;color:#334b68}.training-steps li b{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:#e5edf7;color:#17385f;font-size:14px}
+.training-steps li.active{font-weight:700;color:#0756a5}.training-steps li.active b{background:#0878d1;color:#fff}
+.session-row{display:flex;justify-content:space-between;gap:12px;padding:11px 3px;border-bottom:1px solid var(--line);font-size:13px;color:#52647c}.session-row:last-child{border-bottom:0}.session-row b{color:#18395f;text-align:right;font-weight:600}
+@media(max-width:850px){main{max-width:720px;padding:18px 14px 90px}.registration-layout{grid-template-columns:1fr}.training-sidebar{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.site-header{padding:14px 16px 20px}.brand-line{margin-bottom:16px}.brand-mark{font-size:20px}.brand-name{font-size:11px}.hero-copy{gap:12px;align-items:flex-start}.hero-icon{width:46px;height:46px;flex-basis:46px;font-size:29px}.site-header h1{font-size:21px}.hero-sub{font-size:14px}main{padding:14px 10px 90px}.registration-card{padding:19px 16px}.registration-heading{gap:11px;align-items:flex-start}.heading-symbol{width:42px;height:42px;flex-basis:42px;font-size:27px}.registration-heading h2{font-size:19px}.registration-heading .muted{font-size:12px}.registration-card label.f{font-size:15px}.registration-card .chip{font-size:14px;padding:9px 12px}.training-sidebar{grid-template-columns:1fr}}
+
+/* Layout shell on every page */
+.main-col{display:grid;gap:16px;min-width:0}.main-col>.card{margin:0;padding:22px 24px;border-radius:18px;box-shadow:0 10px 28px rgba(22,58,99,.08)}
+.training-steps li.done b{background:#1a7f4b;color:#fff}.training-steps li.done{color:#1a7f4b}
+.admin-link{display:block;text-align:center;font-size:12px;color:#94a3b8;text-decoration:none;padding:2px 0}.admin-link:hover{text-decoration:underline;color:#64748b}
+.mstep{display:none}
+@media(max-width:850px){
+  .steps-card{display:none}
+  .mstep{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;gap:4px}
+  .mstep b{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;background:#e5edf7;color:#17385f;font-size:13px}
+  .mstep b.active{background:#0878d1;color:#fff}.mstep b.done{background:#1a7f4b;color:#fff}
+  .mstep i{flex:1;height:2px;background:#dce6f2}.mstep span{font-size:13px;font-weight:600;color:#0756a5;margin-left:8px;white-space:nowrap}
+  .training-sidebar{grid-template-columns:1fr}
+}
+@media(max-width:560px){.main-col>.card{padding:18px 16px}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="hero-inner"><div class="hero-copy"><div class="hero-icon" aria-hidden="true">◉</div><div><h1>การอบรมด้านการขับขี่ปลอดภัยภายในพื้นที่บริษัท</h1><div class="hero-sub">Driver Safety Training</div><div class="sub hero-round" id="sub">กำลังโหลด…</div></div></div></div></header>
+<main id="app"><div class="spin"></div></main>
+<div id="modal"></div>
+
+<script>
+/* ---------- state ---------- */
+const S = { boot:null, prof:null, prog:null, quiz:null, result:null, view:'loading', err:'' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').toLowerCase().replace(/[\s\-.]/g, '');
+// ที่อยู่ Apps Script (ใช้เมื่อเปิดหน้านี้จาก GitHub) — ถ้าเปลี่ยนการทำให้ใช้งานได้ ต้องแก้บรรทัดนี้
+const API_URL = 'https://script.google.com/macros/s/AKfycbyKTmcoVCD8V0LUqOAkfrMOdvdEDMdI5etXWxfYJAkonMhO2ANZ2rCtQGQyHLkDfElkPw/exec';
+const api = (fn, ...a) => (window.google && google.script && google.script.run)
+  ? new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => no(e && e.message ? e : new Error(String(e))))[fn](...a))
+  : fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: a }) })
+      .then(r => { if (!r.ok) throw new Error('เชื่อมต่อระบบไม่ได้ (' + r.status + ')'); return r.json(); })
+      .catch(e => { throw new Error(/รหัส|เชื่อมต่อ/.test(e.message) ? e.message : 'เชื่อมต่อระบบไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'); })
+      .then(j => { if (!j.ok) throw new Error(j.error); return j.data; });
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+const key = () => 'drv_' + S.boot.round.id;
+
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function go(view){ S.view = view; S.err = ''; render(); window.scrollTo(0, 0); }
+
+/* ---------- boot ---------- */
+(async function(){
+  try {
+    S.boot = await api('getBootstrap');
+    if (!S.boot.round) { $('#sub').textContent = 'ยังไม่มีรอบอบรมที่เปิดอยู่'; S.view = 'noround'; return render(); }
+    $('#sub').textContent = S.boot.round.name + (S.boot.round.close ? ' · ปิดรับ ' + thaiDate(S.boot.round.close) : '');
+    const saved = store.get(key());
+    if (saved && saved.emp) { S.prof = saved; await loadProgress(); go('hub'); }
+    else { S.form = blankForm(); go('identify'); }
+  } catch (e) { S.view = 'fatal'; S.err = e.message; render(); }
+})();
+
+function thaiDate(iso){ const [y,m,d] = iso.split('-').map(Number); const mm = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][m-1]; return d + ' ' + mm + ' ' + (y + 543); }
+
+async function loadProgress(){ S.prog = await api('getProgress', S.boot.round.id, S.prof.emp); }
+
+function render(){
+  const v = { loading:()=>'<div class="spin"></div>', fatal:viewFatal, noround:viewNoRound, identify:viewIdentify, hub:viewHub, quiz:viewQuiz, result:viewResult, learn:viewLearn }[S.view];
+  $('#app').onclick = null; $('#app').onchange = null;
+  const body = v();
+  $('#app').innerHTML = ['loading', 'fatal'].includes(S.view) || !S.boot ? body
+    : '<div class="registration-layout"><section class="main-col">' + mobileSteps() + body + '</section>' + sidebar() + '</div>';
+  const after = { identify:bindIdentify, quiz:bindQuiz, learn:bindLearn }[S.view];
+  if (after) after();
+}
+
+function viewFatal(){ return '<div class="card"><h2>เปิดระบบไม่ได้</h2><div class="err">' + esc(S.err) + '</div><button class="btn" onclick="location.reload()">ลองใหม่</button></div>'; }
+function viewNoRound(){ return '<div class="card center"><h2>ยังไม่มีรอบอบรมที่เปิดอยู่</h2><p class="muted">กรุณาติดต่อผู้ประสานงาน หรือกลับมาใหม่ภายหลัง</p></div>'; }
+
+/* ---------- ลงทะเบียน ---------- */
+function blankForm(){ return { sid:'', emp:'', name:'', phone:'', newDriver:false, plate:'', type:'', newPlate:false, route:'', newRoute:false }; }
+
+function viewIdentify(){
+  const f = S.form, B = S.boot;
+  const sup = B.suppliers.map(s => '<button class="chip' + (f.sid === s.id ? ' on' : '') + '" data-sup="' + esc(s.id) + '">' + esc(s.name) + '</button>').join('');
+  let h = '<section class="card registration-card"><div class="registration-heading"><div class="heading-symbol" aria-hidden="true">▤</div><div><h2>ลงทะเบียนก่อนทำแบบทดสอบ</h2><p class="muted">กรุณากรอกข้อมูลให้ครบถ้วน ก่อนเริ่มการอบรมและทำแบบทดสอบ</p></div></div><div class="registration-divider"></div>'
+    + '<label class="f">1. ผู้ประกอบการ (บริษัทรถ)</label><div class="chips">' + sup + '</div>';
+  if (f.sid) {
+    h += '<label class="f">2. ชื่อพนักงาน</label>';
+    if (f.newDriver) {
+      h += '<input id="nName" placeholder="ชื่อ-นามสกุล (ไม่ต้องใส่คำนำหน้า)" value="' + esc(f.name) + '">'
+        + '<input id="nEmp" style="margin-top:8px" placeholder="รหัสพนักงาน (ถ้าไม่ทราบ เว้นว่างได้)" value="' + esc(f.emp) + '">'
+        + '<input id="nPhone" style="margin-top:8px" inputmode="tel" placeholder="เบอร์โทรศัพท์" value="' + esc(f.phone) + '">'
+        + '<button class="link" data-act="pickDriver">← เลือกจากรายชื่อ</button>';
+    } else if (f.emp) {
+      h += '<div class="picked"><div><b>' + esc(f.name) + '</b><br><small class="muted">' + esc(f.emp) + '</small></div><button class="link" data-act="clearDriver">เปลี่ยน</button></div>';
+    } else {
+      h += '<input id="qDriver" placeholder="พิมพ์ชื่อ หรือรหัสพนักงาน เพื่อค้นหา" autocomplete="off"><div id="lDriver"></div>'
+        + '<button class="link" data-act="newDriver">+ เพิ่มใหม่</button>';
+    }
+  }
+  if (f.sid && (f.emp || f.newDriver)) {
+    const mine = B.assigns.filter(a => a.emp === f.emp);
+    h += '<label class="f">3. ทะเบียนรถ</label>';
+    if (f.newPlate) {
+      h += '<input id="nPlate" placeholder="ทะเบียนรถ เช่น 1นง-438" value="' + esc(f.plate) + '">'
+        + '<select id="nType" style="margin-top:8px"><option value="">— ประเภทรถ —</option>' + B.types.map(t => '<option' + (f.type === t ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select>'
+        + '<button class="link" data-act="pickPlate">← เลือกจากรายการ</button>';
+    } else if (f.plate) {
+      h += '<div class="picked"><b>' + esc(f.plate) + (f.type ? ' <small class="muted">(' + esc(f.type) + ')</small>' : '') + '</b><button class="link" data-act="clearPlate">เปลี่ยน</button></div>';
+    } else {
+      const quick = [...new Set(mine.map(a => a.plate))];
+      if (quick.length) h += '<div class="chips" style="margin-bottom:8px">' + quick.map(p => '<button class="chip" data-plate="' + esc(p) + '">' + esc(p) + '</button>').join('') + '</div>';
+      h += '<input id="qPlate" placeholder="พิมพ์ทะเบียนเพื่อค้นหา" autocomplete="off"><div id="lPlate"></div>'
+        + '<button class="link" data-act="newPlate">+ ไม่มีทะเบียน เพิ่มใหม่</button>';
+    }
+  }
+  if (f.plate || (f.newPlate && f.plate)) {
+    const mine = B.assigns.filter(a => a.emp === f.emp);
+    h += '<label class="f">4. สายที่วิ่ง</label>';
+    if (f.newRoute) {
+      h += '<input id="nRoute" placeholder="ชื่อสาย เช่น Y30.บ้านใหม่" value="' + esc(f.route) + '"><button class="link" data-act="pickRoute">← เลือกจากรายการ</button>';
+    } else if (f.route) {
+      h += '<div class="picked"><b>' + esc(f.route) + '</b><button class="link" data-act="clearRoute">เปลี่ยน</button></div>';
+    } else {
+      const quick = [...new Set(mine.map(a => a.route))];
+      if (quick.length) h += '<div class="chips" style="margin-bottom:8px">' + quick.map(r => '<button class="chip" data-route="' + esc(r) + '">' + esc(r) + '</button>').join('') + '</div>';
+      h += '<input id="qRoute" placeholder="พิมพ์ชื่อหรือรหัสสายเพื่อค้นหา" autocomplete="off"><div id="lRoute"></div>'
+        + '<button class="link" data-act="newRoute">+ เพิ่มใหม่</button>';
+    }
+  }
+  h += (S.err ? '<div class="err">' + esc(S.err) + '</div>' : '') + '<button class="btn registration-next" data-act="saveProfile">ถัดไป <span aria-hidden="true">→</span></button></section>';
+  return h;
+}
+
+function searchList(inputId, listId, items, label, onPick){
+  const inp = $('#' + inputId), box = $('#' + listId);
+  if (!inp) return;
+  const draw = () => {
+    const q = norm(inp.value);
+    const hits = (q ? items.filter(it => norm(label(it).text).includes(q)) : items).slice(0, 30);
+    box.className = hits.length ? 'list' : '';
+    box.innerHTML = hits.map((it, i) => '<button data-i="' + i + '">' + label(it).html + '</button>').join('')
+      || (q ? '<p class="muted">ไม่พบ ลองพิมพ์ใหม่ หรือกด "เพิ่มใหม่"</p>' : '');
+    box.querySelectorAll('button').forEach(b => b.onclick = () => onPick(hits[+b.dataset.i]));
+  };
+  inp.oninput = draw;
+  inp.onfocus = draw;
+}
+
+function bindIdentify(){
+  const f = S.form, B = S.boot;
+  const keep = () => {
+    ['nName:name', 'nEmp:emp', 'nPhone:phone', 'nPlate:plate', 'nType:type', 'nRoute:route'].forEach(p => {
+      const [id, k] = p.split(':'); const el = $('#' + id); if (el) f[k] = el.value.trim();
+    });
+    if (f.newDriver) f.emp = f.emp.toUpperCase();
+  };
+  $('#app').onclick = e => {
+    const t = e.target.closest('button'); if (!t) return;
+    keep(); S.err = '';
+    if (t.dataset.sup) { if (f.sid !== t.dataset.sup) S.form = Object.assign(blankForm(), { sid: t.dataset.sup }); return render(); }
+    if (t.dataset.plate) { f.plate = t.dataset.plate; const v = B.vehicles.find(v => v.plate === f.plate); f.type = v ? v.type : ''; return render(); }
+    if (t.dataset.route) { f.route = t.dataset.route; return render(); }
+    const act = t.dataset.act;
+    if (act === 'newDriver') { Object.assign(f, { newDriver:true, emp:'', name:'' }); return render(); }
+    if (act === 'pickDriver' || act === 'clearDriver') { Object.assign(f, { newDriver:false, emp:'', name:'', phone:'', plate:'', route:'', newPlate:false, newRoute:false }); return render(); }
+    if (act === 'newPlate') { Object.assign(f, { newPlate:true, plate:'', type:'' }); return render(); }
+    if (act === 'pickPlate' || act === 'clearPlate') { Object.assign(f, { newPlate:false, plate:'', type:'', route:'', newRoute:false }); return render(); }
+    if (act === 'newRoute') { Object.assign(f, { newRoute:true, route:'' }); return render(); }
+    if (act === 'pickRoute' || act === 'clearRoute') { Object.assign(f, { newRoute:false, route:'' }); return render(); }
+    if (act === 'saveProfile') return saveProfile();
+  };
+  // ช่องพิมพ์ทะเบียนใหม่ต้องแสดงช่องสายรถเมื่อพิมพ์แล้ว
+  const np = $('#nPlate'); if (np) np.onchange = () => { keep(); render(); };
+
+  searchList('qDriver', 'lDriver', B.drivers.filter(d => d.sid === f.sid), d => ({ text: d.name + d.emp, html: esc(d.name) + '<br><small>' + esc(d.emp) + '</small>' }),
+    d => { Object.assign(f, { emp: d.emp, name: d.name }); const mine = B.assigns.filter(a => a.emp === d.emp);
+           if (mine.length === 1) { f.plate = mine[0].plate; const v = B.vehicles.find(v => v.plate === f.plate); f.type = v ? v.type : ''; f.route = mine[0].route; }
+           render(); });
+  searchList('qPlate', 'lPlate', B.vehicles.filter(v => v.sid === f.sid), v => ({ text: v.plate, html: esc(v.plate) + ' <small>' + esc(v.type) + '</small>' }),
+    v => { Object.assign(f, { plate: v.plate, type: v.type }); render(); });
+  searchList('qRoute', 'lRoute', B.routes.filter(r => r.sids.includes(f.sid)).concat(B.routes.filter(r => !r.sids.includes(f.sid))), r => ({ text: r.name, html: esc(r.name) }),
+    r => { f.route = r.name; render(); });
+}
+
+async function saveProfile(){
+  const f = S.form;
+  if (!f.sid) S.err = 'กรุณาเลือกผู้ประกอบการ';
+  else if (!f.name) S.err = 'กรุณาเลือกชื่อ หรือกรอกชื่อ-นามสกุล';
+  else if (f.newDriver && f.emp && !/^[A-Z0-9\-]{4,}$/.test(f.emp)) S.err = 'รหัสพนักงานไม่ถูกต้อง (ใช้ตัวอักษรอังกฤษและตัวเลข) หรือเว้นว่างไว้';
+  else if (!f.plate) S.err = 'กรุณาเลือกหรือกรอกทะเบียนรถ';
+  else if (f.newPlate && !f.type) S.err = 'กรุณาเลือกประเภทรถ';
+  else if (!f.route) S.err = 'กรุณาเลือกหรือกรอกสายที่วิ่ง';
+  else S.err = '';
+  if (S.err) return render();
+    if (f.newDriver && !f.emp) { const tel = (f.phone || '').replace(/\D/g, ''); f.emp = 'NEW-' + (tel.length >= 9 ? tel : Date.now().toString().slice(-8)); }
+  if (f.newDriver && S.boot.drivers.some(d => d.emp === f.emp)) {
+    const d = S.boot.drivers.find(d => d.emp === f.emp);
+    S.err = 'รหัส ' + f.emp + ' มีในระบบแล้ว (' + d.name + ') กรุณากด "เลือกจากรายชื่อ"'; return render();
+  }
+  S.prof = { sid:f.sid, emp:f.emp, name:f.name, phone:f.phone, plate:f.plate, type:f.type, route:f.route };
+  store.set(key(), S.prof);
+  S.view = 'loading'; render();
+  try { await loadProgress(); go('hub'); } catch (e) { S.view = 'identify'; S.err = e.message; render(); }
+}
+
+/* ---------- หน้าขั้นตอน ---------- */
+function viewHub(){
+  const p = S.prog, R = S.boot.round, me = S.prof;
+  const learnDone = R.video ? p.videoDone : (R.pdf ? p.docOpened : true);
+  const st = (done, now) => done ? 'done' : (now ? 'now' : '');
+  let h = '<div class="card"><div class="picked"><div><b>' + esc(me.name) + '</b><br><small class="muted">' + esc(me.emp) + ' · ' + esc(me.plate) + ' · ' + esc(me.route) + '</small></div><button class="link" onclick="logout()">หน้าลงทะเบียน</button></div></div>';
+
+  h += '<div class="card"><div class="step"><div class="dot ' + st(p.preDone, !p.preDone) + '">1</div><div style="flex:1"><h2>แบบทดสอบก่อนอบรม</h2>';
+  h += p.preDone ? '<span class="tag ok">ทำแล้ว · ' + p.prePercent + '%</span>' : '<p class="muted">' + '</p><button class="btn" onclick="startQuiz(\'Pre\')">เริ่มทำ Pre-test</button>';
+  h += '</div></div></div>';
+
+  h += '<div class="card"><div class="step"><div class="dot ' + st(learnDone && p.preDone, p.preDone && !learnDone) + '">2</div><div style="flex:1"><h2>เรียนรู้: วิดีโอและเอกสาร</h2>';
+  if (!p.preDone) h += '<span class="tag warn">ปลดล็อกหลังทำ Pre-test</span>';
+  else h += (learnDone ? '<span class="tag ok">ดูวิดีโอจบแล้ว</span>' : '<p class="muted">ดูวิดีโอให้จบเพื่อปลดล็อกแบบทดสอบหลังอบรม</p>') + '<button class="btn ' + (learnDone ? 'sec' : '') + '" onclick="go(\'learn\')">' + (learnDone ? 'ทบทวนวิดีโอ/เอกสาร' : 'ไปดูวิดีโออบรม') + '</button>';
+  h += '</div></div></div>';
+
+  const postOpen = p.preDone && learnDone && !p.passed && !(R.maxPost && p.postAttempts >= R.maxPost);
+  h += '<div class="card"><div class="step"><div class="dot ' + st(p.passed, postOpen) + '">3</div><div style="flex:1"><h2>แบบทดสอบหลังอบรม</h2>';
+  if (p.passed) h += '<span class="tag ok">ผ่านแล้ว · ' + p.bestPost + '%</span><p>🎉 คุณอบรมครบทุกขั้นตอนแล้ว</p>';
+  else if (!p.preDone || !learnDone) h += '<span class="tag warn">ปลดล็อกหลังดูวิดีโอจบ</span>';
+  else if (!postOpen) h += '<span class="tag bad">ทำครบจำนวนครั้งแล้ว กรุณาติดต่อผู้ประสานงาน</span>';
+  else h += (p.postAttempts ? '<span class="tag bad">ยังไม่ผ่าน · ดีที่สุด ' + p.bestPost + '% (ต้องได้ ' + R.pass + '%)</span>' : '<p class="muted">ต้องได้ ' + R.pass + '% ขึ้นไปจึงจะผ่าน</p>')
+       + '<button class="btn" onclick="startQuiz(\'Post\')">' + (p.postAttempts ? 'ทำ Post-test อีกครั้ง (ครั้งที่ ' + (p.postAttempts + 1) + ')' : 'เริ่มทำ Post-test') + '</button>';
+  h += '</div></div></div>';
+  return h;
+}
+
+function logout(){ store.del(key()); S.prof = null; S.prog = null; S.form = blankForm(); go('identify'); }
+
+/* ---------- แบบทดสอบ ---------- */
+async function startQuiz(phase){
+  S.view = 'loading'; render();
+  try {
+    const qs = await api('getQuestions', S.boot.round.id, S.prof.emp, phase);
+    S.quiz = { phase, qs: phase === 'Post' ? qs : shuffle(qs).map(q => Object.assign({}, q, { opts: shuffle(q.opts) })), ans: {}, started: Date.now() };
+    go('quiz');
+  } catch (e) { await loadProgress().catch(()=>{}); go('hub'); modal('ทำแบบทดสอบไม่ได้', esc(e.message)); }
+}
+
+function viewQuiz(){
+  const Q = S.quiz;
+  let h = '<div class="card"><h2>' + (Q.phase === 'Pre' ? 'แบบทดสอบก่อนอบรม' : 'แบบทดสอบหลังอบรม') + '</h2><p class="muted" style="margin:0">' + Q.qs.length + ' ข้อ · เลือกคำตอบที่ถูกต้องที่สุด</p></div>';
+  Q.qs.forEach((q, i) => {
+    const a = Q.ans[q.id] || [];
+    h += '<div class="card q"><div class="num">ข้อ ' + (i + 1) + (q.multi ? ' · เลือกได้มากกว่า 1 ข้อ' : '') + '</div><div class="txt">' + esc(q.text) + '</div>'
+      + (q.img ? '<img src="' + esc(q.img) + '" alt="รูปประกอบคำถาม" loading="lazy">' : '')
+      + (q.vid ? '<div class="video" style="margin-bottom:10px"><iframe src="' + esc(q.vid) + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe></div>' : '')
+      + q.opts.map(o => '<label class="opt' + (a.includes(o.n) ? ' on' : '') + '"><input type="' + (q.multi ? 'checkbox' : 'radio') + '" name="' + esc(q.id) + '" value="' + o.n + '"' + (a.includes(o.n) ? ' checked' : '') + '><span>' + esc(o.t) + '</span></label>').join('')
+      + '</div>';
+  });
+  h += '<div class="bar"><div class="in"><div style="flex:0 0 96px"><b id="cnt">0/' + Q.qs.length + '</b><div class="prog"><i id="pbar" style="width:0"></i></div></div><button class="btn" id="send">ส่งคำตอบ</button></div></div>';
+  return h;
+}
+
+function bindQuiz(){
+  const Q = S.quiz;
+  const upd = () => {
+    const n = Q.qs.filter(q => (Q.ans[q.id] || []).length).length;
+    $('#cnt').textContent = n + '/' + Q.qs.length; $('#pbar').style.width = (n / Q.qs.length * 100) + '%';
+  };
+  $('#app').onchange = e => {
+    const el = e.target; if (!el.name) return;
+    const q = Q.qs.find(x => x.id === el.name);
+    Q.ans[q.id] = [...document.querySelectorAll('input[name="' + CSS.escape(q.id) + '"]:checked')].map(x => +x.value);
+    document.querySelectorAll('input[name="' + CSS.escape(q.id) + '"]').forEach(x => x.closest('.opt').classList.toggle('on', x.checked));
+    upd();
+  };
+  $('#app').onclick = null;
+  $('#send').onclick = () => {
+    const miss = Q.qs.map((q, i) => (Q.ans[q.id] || []).length ? 0 : i + 1).filter(Boolean);
+    if (miss.length) return modal('ยังตอบไม่ครบ', 'ยังไม่ได้ตอบข้อ ' + miss.join(', '));
+    modal('ยืนยันส่งคำตอบ?', 'ส่งแล้วจะแก้ไขคำตอบไม่ได้', [['ตรวจทานอีกครั้ง', 'sec', closeModal], ['ส่งคำตอบ', '', submitQuiz]]);
+  };
+  upd();
+}
+
+async function submitQuiz(){
+  closeModal();
+  const Q = S.quiz;
+  S.view = 'loading'; render();
+  try {
+    S.result = await api('submitAnswers', { roundId: S.boot.round.id, phase: Q.phase, profile: S.prof, answers: Q.ans, startedAt: Q.started });
+    S.quiz = null;
+    await loadProgress();
+    go('result');
+  } catch (e) {
+    S.view = 'quiz'; render();
+    modal('ส่งคำตอบไม่สำเร็จ', esc(e.message) + '<br><br>คำตอบของคุณยังอยู่ กดส่งใหม่ได้');
+  }
+}
+
+function viewResult(){
+  const r = S.result;
+  let h = '<div class="card center"><h2>' + (r.phase === 'Pre' ? 'ผลแบบทดสอบก่อนอบรม' : 'ผลแบบทดสอบหลังอบรม') + '</h2>'
+    + '<div class="big">' + r.score + '/' + r.max + '</div><div>' + r.percent + '%</div>';
+  if (r.phase === 'Pre') {
+    h += '<p class="muted">บันทึกแล้ว ขั้นต่อไปคือดูวิดีโออบรม แล้วกลับมาทำแบบทดสอบหลังอบรม</p><button class="btn" onclick="go(\'learn\')">ไปดูวิดีโออบรม</button>';
+  } else if (r.passed) {
+    h += '<p><span class="tag ok">ผ่าน</span></p><p>🎉 ยินดีด้วย คุณอบรมครบทุกขั้นตอนแล้ว</p><button class="btn sec" onclick="go(\'hub\')">กลับหน้าหลัก</button>';
+  } else {
+    h += '<p><span class="tag bad">ยังไม่ผ่าน</span> ต้องได้ ' + r.pass + '% ขึ้นไป</p><p class="muted">ทบทวนวิดีโอและเอกสาร แล้วทำใหม่ได้</p>'
+      + '<button class="btn" onclick="go(\'learn\')">ทบทวนวิดีโอ</button><button class="btn sec" onclick="startQuiz(\'Post\')">ทำใหม่เลย</button>';
+  }
+  return h + '</div>';
+}
+
+/* ---------- เรียนรู้ ---------- */
+let ytTimer = null, ytPlayer = null;
+function viewLearn(){
+  const R = S.boot.round, p = S.prog;
+  let h = '<div class="card"><button class="link" onclick="leaveLearn()">← กลับหน้าหลัก</button><h2>วิดีโออบรม</h2>';
+  if (R.video) h += '<div class="video"><div id="yt"></div></div><p class="muted" id="vstat">' + (p.videoDone ? '✔ ดูจบแล้ว' : 'ดูให้จบเพื่อปลดล็อกแบบทดสอบหลังอบรม (กรอข้ามไม่ได้)') + '</p>';
+  else h += '<p class="muted">ไม่มีวิดีโอในรอบนี้</p>';
+  h += '</div>';
+  if (R.pdf) h += '<div class="card"><h2>เอกสารประกอบการอบรม</h2><iframe class="pdf" src="https://drive.google.com/file/d/' + esc(R.pdf) + '/preview" allow="autoplay"></iframe></div>';
+  h += '<div class="bar"><div class="in"><button class="btn" id="toPost">ไปทำแบบทดสอบหลังอบรม</button></div></div>';
+  return h;
+}
+
+function learnDone(){ const R = S.boot.round, p = S.prog; return R.video ? p.videoDone : true; }
+
+function bindLearn(){
+  const R = S.boot.round;
+  const btn = $('#toPost');
+  const sync = () => { btn.disabled = !learnDone() || S.prog.passed; if (S.prog.passed) btn.textContent = 'ผ่าน Post-test แล้ว'; };
+  sync();
+  btn.onclick = () => { stopYT(); startQuiz('Post'); };
+  if (R.pdf && !S.prog.docOpened) api('markDocOpened', R.id, S.prof.emp).then(() => { S.prog.docOpened = true; }).catch(() => {});
+  if (!R.video) return;
+  const make = () => {
+    let maxT = 0;
+    ytPlayer = new YT.Player('yt', {
+      videoId: R.video, playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+      events: {
+        onReady: () => {
+          clearInterval(ytTimer);
+          ytTimer = setInterval(() => {
+            if (!ytPlayer || !ytPlayer.getCurrentTime) return;
+            const t = ytPlayer.getCurrentTime();
+            if (!S.prog.videoDone && t > maxT + 3) ytPlayer.seekTo(maxT, true); else maxT = Math.max(maxT, t);
+          }, 1000);
+        },
+        onStateChange: ev => {
+          if (ev.data === 0 && !S.prog.videoDone) {
+            S.prog.videoDone = true; $('#vstat').textContent = '✔ ดูจบแล้ว — ทำแบบทดสอบหลังอบรมได้เลย'; sync();
+            api('markVideoDone', R.id, S.prof.emp).catch(() => { S.prog.videoDone = false; sync(); modal('บันทึกไม่สำเร็จ', 'กรุณาตรวจสอบอินเทอร์เน็ต แล้วดูวิดีโอช่วงท้ายอีกครั้ง'); });
+          }
+        }
+      }
+    });
+  };
+  if (window.YT && YT.Player) make();
+  else {
+    window.onYouTubeIframeAPIReady = make;
+    if (!document.getElementById('ytapi')) { const s = document.createElement('script'); s.id = 'ytapi'; s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); }
+  }
+}
+function stopYT(){ clearInterval(ytTimer); try { ytPlayer && ytPlayer.destroy(); } catch (e) {} ytPlayer = null; }
+function leaveLearn(){ stopYT(); go('hub'); }
+
+/* ---------- แถบขั้นตอน + ข้อมูลการอบรม ---------- */
+const STEPS = ['ลงทะเบียนข้อมูล', 'ทำแบบทดสอบก่อนอบรม (Pre-test)', 'รับชมวิดีโอและศึกษาเอกสาร', 'ทำแบบทดสอบหลังอบรม (Post-test)', 'ดูผลการอบรมและบันทึกผล'];
+function stepNow(){
+  const p = S.prog, R = S.boot && S.boot.round;
+  if (!R || S.view === 'noround') return 0;
+  if (S.view === 'identify' || !p) return 1;
+  const learned = R.video ? p.videoDone : (R.pdf ? p.docOpened : true);
+  if (S.view === 'quiz') return S.quiz && S.quiz.phase === 'Post' ? 4 : 2;
+  if (S.view === 'learn') return 3;
+  if (p.passed) return 5;
+  if (!p.preDone) return 2;
+  if (!learned) return 3;
+  return 4;
+}
+function stepCls(i, now){ const passed = S.prog && S.prog.passed; return (i < now || (i === 5 && passed)) ? 'done' : (i === now ? 'active' : ''); }
+function sidebar(){
+  const R = S.boot.round, now = stepNow();
+  let h = '<aside class="training-sidebar"><section class="card side-card steps-card"><h2 class="side-title"><span>▣</span> ขั้นตอนการอบรม</h2><ol class="training-steps">'
+    + STEPS.map((t, i) => { const c = stepCls(i + 1, now); return '<li class="' + c + '"><b>' + (c === 'done' ? '✓' : i + 1) + '</b><span>' + t + '</span></li>'; }).join('')
+    + '</ol></section>';
+  const row = (k, v) => '<div class="session-row"><span>' + k + '</span><b>' + esc(v) + '</b></div>';
+  h += '<section class="card side-card session-card"><h2 class="side-title"><span>◷</span> ข้อมูลการอบรม</h2>'
+    + (R ? row('รอบการอบรม', R.name) + (R.close ? row('ปิดรับ', thaiDate(R.close)) : '') + row('เกณฑ์ผ่าน', R.pass + '%') : row('รอบการอบรม', 'ยังไม่เปิดรอบ'))
+    + row('ความถี่', 'ทุก 3 เดือน') + row('รูปแบบ', 'เรียนรู้ด้วยตนเองผ่านวิดีโอ') + '</section>';
+  if (S.boot.url) h += '<a class="admin-link" href="' + esc(S.boot.url) + '?admin" target="_top">สำหรับผู้ดูแลระบบ</a>';
+  return h + '</aside>';
+}
+function mobileSteps(){
+  const now = stepNow(); if (!now) return '';
+  return '<div class="mstep">' + STEPS.map((t, i) => '<b class="' + stepCls(i + 1, now) + '">' + (stepCls(i + 1, now) === 'done' ? '✓' : i + 1) + '</b>').join('<i></i>')
+    + '<span>' + esc(STEPS[now - 1].replace(/ \(.*\)/, '')) + '</span></div>';
+}
+
+/* ---------- modal ---------- */
+function modal(title, html, buttons){
+  buttons = buttons || [['ตกลง', '', closeModal]];
+  $('#modal').innerHTML = '<div class="modal"><div class="card"><h2>' + esc(title) + '</h2><p>' + html + '</p>' + buttons.map((b, i) => '<button class="btn ' + b[1] + '" data-i="' + i + '">' + esc(b[0]) + '</button>').join('') + '</div></div>';
+  $('#modal').querySelectorAll('button').forEach(el => el.onclick = buttons[+el.dataset.i][2]);
+}
+function closeModal(){ $('#modal').innerHTML = ''; }
+</script>
+</body>
+</html>
